@@ -2,9 +2,16 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 import sys
 import tkinter as tk
 from tkinter import messagebox
+
+
+def get_icon_path() -> Path:
+    """Resolve icon path for both normal Python execution and PyInstaller builds."""
+    base_dir = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
+    return base_dir / "sniffer_icon.ico"
 
 
 def check_runtime_environment() -> None:
@@ -41,6 +48,10 @@ def main() -> None:
     from dashboard import SnifferDashboard
 
     root = tk.Tk()
+    icon_path = get_icon_path()
+    if icon_path.exists():
+        root.iconbitmap(str(icon_path))
+
     app = SnifferDashboard(root)
     root.protocol("WM_DELETE_WINDOW", app.on_close)
     root.mainloop()
